@@ -16,8 +16,14 @@ jobs:
       - name: Install Just
         uses: extractions/setup-just@v4
 
-      - name: Install Rust toolchain
-        run: just core install-rust
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+          profile: minimal
+
+      - name: Build Rust core (Android AAR)
+        run: just --shell "bash" --shell-arg "-c" gemstone build-android
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
