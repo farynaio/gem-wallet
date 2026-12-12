@@ -24,9 +24,9 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-
+          
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4   
 
       - name: Install NDK
         run: just --shell "bash" --shell-arg "-c" core install-ndk
