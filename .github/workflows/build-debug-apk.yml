@@ -8,28 +8,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout (with submodules)
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
-          submodules: recursive
+          persist-credentials: false
 
-      - name: Install just
-        uses: extractions/setup-just@v4
+      - name: Setup Android CI
+        uses: ./.github/actions/setup-android-ci
 
-      - name: Install Rust toolchain
-        run: just --shell "bash" --shell-arg "-c" core install-rust
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
 
-      - name: Setup JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-          
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4   
+      - name: Install Android toolchains
+        run: |
+          just install-toolchains
+          just install-ndk
 
-      - name: Install NDK
-        run: just --shell "bash" --shell-arg "-c" core install-ndk
+      - name: Check dependency locks
+        run: just lock-check
 
       - name: Build Debug APK
         working-directory: android
@@ -40,4 +36,4 @@ jobs:
         with:
           name: gem-wallet-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 7   
+          retention-days: 7
