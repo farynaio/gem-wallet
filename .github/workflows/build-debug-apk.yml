@@ -38,6 +38,7 @@ jobs:
           just install-ndk
 
       - name: Check dependency locks
+        working-directory: android
         run: just lock-check
 
       - name: Build Debug APK
