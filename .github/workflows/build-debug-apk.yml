@@ -51,4 +51,4 @@ jobs:
           name: gem-wallet-google-debug-apk
           path: android/app/build/outputs/apk/**/*.apk
           retention-days: 7
-        if-no-files-found: error
+          if-no-files-found: error
