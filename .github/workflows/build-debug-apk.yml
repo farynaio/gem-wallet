@@ -17,10 +17,8 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install just
-        run: |
-          curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- -y
-          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+      - name: Install Just
+        uses: extractions/setup-just@v4
 
       - name: Install Rust toolchain
         run: just core install-rust
@@ -49,4 +47,4 @@ jobs:
         with:
           name: gem-wallet-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 7   
+          retention-days: 7
